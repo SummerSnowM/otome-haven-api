@@ -63,32 +63,33 @@ module.exports = (pool) => {
 
     // Add Character to Game
     router.post("/:id", async (req, res) => {
-        const { id } = req.params;
-        const { name, voice_actor, personality, review, rating } = req.body;
+        // const { id } = req.params;
+        const { name, voice_actor, personality, rating, description, game_id } = req.body;
         const client = await pool.connect();
-        try {
-            //check if character with username already exists
-            const characterExist = await client.query(
-                "SELECT * FROM characters WHERE name = $1 AND game_id = $2",
-                [name, id],
-            );
 
-            if (!characterExist.rows.length > 0) {
-                const result = await client.query(
-                    "INSERT INTO characters (name, voice_actor, personality, review, rating, game_id) VALUES ($1, $2, $3, $4, $5, $6) RETURNING *",
-                    [name, voice_actor, personality, review, rating, id],
-                );
-                res.json({
-                    status: "success",
-                    data: result.rows[0],
-                    message: "New character added successfully",
-                });
-            } else {
-                res.json({
-                    status: "failed",
-                    message: "Character already exists",
-                });
-            }
+        try {
+            // //check if character with username already exists
+            // const characterExist = await client.query(
+            //     "SELECT * FROM characters WHERE name = $1 AND game_id = $2",
+            //     [name, id],
+            // );
+
+            // if (!characterExist.rows.length > 0) {
+            const result = await client.query(
+                "INSERT INTO characters (name, voice_actor, personality, description, rating, game_id) VALUES ($1, $2, $3, $4, $5, $6) RETURNING *",
+                [name, voice_actor, personality, description, rating, game_id],
+            );
+            res.json({
+                status: "success",
+                data: result.rows[0],
+                message: "New character added successfully",
+            });
+            // } else {
+            //     res.json({
+            //         status: "failed",
+            //         message: "Character already exists",
+            //     });
+            // }
         } catch (error) {
             console.error(error.message);
             res.status(500).json({ message: error.message });
