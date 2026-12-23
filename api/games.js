@@ -60,7 +60,7 @@ module.exports = (pool) => {
     });
 
     // Add Game to Collection
-    router.post("/:id", async (req, res) => {
+    router.post("/", async (req, res) => {
         const client = await pool.connect();
         // const { id } = req.params;
         const { name, developer, genre, platform, synopsis, rating, status, user_id } = req.body;
@@ -79,7 +79,7 @@ module.exports = (pool) => {
                 );
                 res.json({
                     status: "success",
-                    data: result.rows,
+                    data: result.rows[0].id,
                     message: "New game added successfully",
                 });
             } else {

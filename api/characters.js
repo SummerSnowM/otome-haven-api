@@ -62,7 +62,7 @@ module.exports = (pool) => {
     });
 
     // Add Character to Game
-    router.post("/:id", async (req, res) => {
+    router.post("/", async (req, res) => {
         // const { id } = req.params;
         const { name, voice_actor, personality, rating, description, game_id } = req.body;
         const client = await pool.connect();
@@ -81,7 +81,7 @@ module.exports = (pool) => {
             );
             res.json({
                 status: "success",
-                data: result.rows[0],
+                data: result.rows[0].id,
                 message: "New character added successfully",
             });
             // } else {
