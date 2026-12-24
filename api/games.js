@@ -144,28 +144,47 @@ module.exports = (pool) => {
         }
     });
 
-    // Update Game in Collection
-    router.put("/:id", async (req, res) => {
+    // Update Game Status
+    router.put("/status/:id", async (req, res) => {
         const client = await pool.connect();
         const { id } = req.params;
-        const { developer, genre, platform, synopsis, rating } = req.body;
+        const { status } = req.body;
         try {
-            const result = await client.query(
-                "UPDATE games SET developer = $1, genre = $2, platform = $3, synopsis = $4, rating = $5 WHERE id = $6 RETURNING *",
-                [developer, genre, platform, synopsis, rating, id],
+            await client.query("UPDATE games SET status = $1 WHERE id = $2",
+                [status, id],
             );
             res.json({
                 status: "success",
-                data: result.rows,
-                message: "Game updated successfully",
+                message: "Game's Status Updated Successfully.'",
             });
         } catch (error) {
-            console.error(error.message);
+            console.error(error);
             res.status(500).json({ message: error.message });
         } finally {
             client.release();
         }
-    });
+    })
+
+    // Update Game's Playtime Hours
+    router.put("/hours/:id", async (req, res) => {
+        const client = await pool.connect();
+        const { id } = req.params;
+        const { hours } = req.body;
+        try {
+            await client.query("UPDATE games SET playtime = $1 WHERE id = $2",
+                [hours, id],
+            );
+            res.json({
+                status: "success",
+                message: "Game's Playtime Hours Updated Successfully.'",
+            });
+        } catch (error) {
+            console.error(error);
+            res.status(500).json({ message: error.message });
+        } finally {
+            client.release();
+        }
+    })
 
     return router;
 };
