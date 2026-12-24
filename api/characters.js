@@ -74,8 +74,8 @@ module.exports = (pool) => {
 
             for (const c of characters) {
                 const result = await client.query(
-                    "INSERT INTO characters (name, voice_actor, personality, description, rating, game_id) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id",
-                    [c.name, c.voice_actor, c.personality, c.description, c.rating ?? rating ?? 0, game_id],
+                    "INSERT INTO characters (name, voice_actor, personality, description, rating, romance_rating, plot_rating, status, game_id) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING id",
+                    [c.name, c.voice_actor, c.personality, c.description, c.rating ?? rating ?? 0, c.romance_rating ?? 0, c.plot_rating ?? 0, c.status, game_id],
                 );
                 ids.push(result.rows[0].id);
             }

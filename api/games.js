@@ -63,7 +63,7 @@ module.exports = (pool) => {
     router.post("/", async (req, res) => {
         const client = await pool.connect();
         // const { id } = req.params;
-        const { name, developer, genre, platform, synopsis, rating, status, user_id } = req.body;
+        const { name, developer, genre, platform, synopsis, rating, status, playtime, user_id } = req.body;
         try {
             //check if game already exist under this account
             const gameExist = await client.query(
@@ -74,8 +74,8 @@ module.exports = (pool) => {
             // If Game does not exist under the account, add it to the collection
             if (!gameExist.rows.length > 0) {
                 const result = await client.query(
-                    "INSERT INTO games (name, developer, genre, platform, synopsis, rating, status, user_id) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *",
-                    [name, developer, genre, platform, synopsis, rating, status, user_id],
+                    "INSERT INTO games (name, developer, genre, platform, synopsis, rating, status, playtime, user_id) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING *",
+                    [name, developer, genre, platform, synopsis, rating, status, playtime, user_id],
                 );
                 res.json({
                     status: "success",
