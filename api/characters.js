@@ -61,36 +61,33 @@ module.exports = (pool) => {
         }
     });
 
-    // Add Character to Game
+    // Add Character(s) to Game
     router.post("/", async (req, res) => {
-        // const { id } = req.params;
-        const { name, voice_actor, personality, rating, description, game_id } = req.body;
+        const { game_id, rating } = req.body;
+        // Accepts a list of characters, or a single character as before
+        const characters = req.body.characters ?? [req.body];
         const client = await pool.connect();
 
         try {
-            // //check if character with username already exists
-            // const characterExist = await client.query(
-            //     "SELECT * FROM characters WHERE name = $1 AND game_id = $2",
-            //     [name, id],
-            // );
+            await client.query("BEGIN"); // save all of them, or none
+            const ids = [];
 
-            // if (!characterExist.rows.length > 0) {
-            const result = await client.query(
-                "INSERT INTO characters (name, voice_actor, personality, description, rating, game_id) VALUES ($1, $2, $3, $4, $5, $6) RETURNING *",
-                [name, voice_actor, personality, description, rating, game_id],
-            );
+            for (const c of characters) {
+                const result = await client.query(
+                    "INSERT INTO characters (name, voice_actor, personality, description, rating, game_id) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id",
+                    [c.name, c.voice_actor, c.personality, c.description, c.rating ?? rating ?? 0, game_id],
+                );
+                ids.push(result.rows[0].id);
+            }
+
+            await client.query("COMMIT");
             res.json({
                 status: "success",
-                data: result.rows[0].id,
-                message: "New character added successfully",
+                data: ids,
+                message: "Characters added successfully",
             });
-            // } else {
-            //     res.json({
-            //         status: "failed",
-            //         message: "Character already exists",
-            //     });
-            // }
         } catch (error) {
+            await client.query("ROLLBACK");
             console.error(error.message);
             res.status(500).json({ message: error.message });
         } finally {
