@@ -7,7 +7,7 @@ require("dotenv").config();
 
 let app = express();
 app.use(cors({
-  origin: 'https://otome-haven.vercel.app',
+  origin: ['http://localhost:5173', 'https://otome-haven.vercel.app'],
 }))
 app.use(express.json());
 
