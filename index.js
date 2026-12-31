@@ -25,11 +25,13 @@ const createCharactersRouter = require("./api/characters");
 const createChapterRouter = require("./api/tracker/chapter");
 const createRoutesRouter = require("./api/tracker/routes");
 const createEndingsRouter = require("./api/tracker/endings");
+const createCloudinaryRouter = require("./api/services/cloudinary");
 app.use("/games", createGamesRouter(pool));
 app.use("/characters", createCharactersRouter(pool));
 app.use("/chapter", createChapterRouter(pool));
 app.use("/routes", createRoutesRouter(pool));
 app.use("/endings", createEndingsRouter(pool));
+app.use("/cloudinary", createCloudinaryRouter(pool));
 
 async function getPostgresVersion() {
   const client = await pool.connect();
