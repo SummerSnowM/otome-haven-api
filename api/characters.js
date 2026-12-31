@@ -95,29 +95,6 @@ module.exports = (pool) => {
         }
     });
 
-    // Update Character by CharacterId
-    // router.put(`/:id`, async (req, res) => {
-    //     const { id } = req.params;
-    //     const { voice_actor, personality, review, rating } = req.body;
-    //     const client = await pool.connect();
-    //     try {
-    //         const result = await client.query(
-    //             "UPDATE characters SET voice_actor = $1, personality = $2, review = $3, rating = $4 WHERE id = $5 RETURNING *",
-    //             [voice_actor, personality, review, rating, id],
-    //         );
-    //         res.json({
-    //             status: "success",
-    //             data: result.rows[0],
-    //             message: "Character updated successfully",
-    //         });
-    //     } catch (error) {
-    //         console.error(error.message);
-    //         res.status(500).json({ message: error.message });
-    //     } finally {
-    //         client.release();
-    //     }
-    // });
-
     // Update Character's Progress Status
     router.put(`/status/:id`, async (req, res) => {
         const { id } = req.params;

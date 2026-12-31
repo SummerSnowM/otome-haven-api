@@ -9,52 +9,37 @@
 
 <body>
     <h1>Otome Haven API</h1>
-    <p><strong>Note:</strong> This API is specifically used for https://otome-haven.vercel.app only.</p>
-    <p><strong>API Link:</strong> https://otome-haven-api.vercel.app</p>
-    <p><strong>How to use:</strong> {API Link}/{Functions}</p>
+    <p><strong>Purpose:</strong> API used by the Otome Haven application.</p>
+    <p><strong>Base URL:</strong> <code>https://otome-haven-api.vercel.app</code></p>
+    <p><strong>Usage:</strong> <code>{Base URL}{Endpoint}</code></p>
 
-    <h2>List of Functions are as follows:</h2>
+    <h2>Available Endpoints</h2>
 
     <h3>Games</h3>
     <ul>
-        <li>GET /games/:id - get all games by user id</li>
-        <li>GET /games/single/:id - get one game by game id</li>
-        <li>POST /games/:id - add a new game</li>
-        <li>DELETE /games/:id - delete a game by game id</li>
-        <li>PUT /games/:id - update game information by game id</li>
+        <li><code>GET /games/:userId</code> - Retrieve all games associated with a user.</li>
+        <li><code>GET /games/single/:gameId</code> - Retrieve a single game.</li>
+        <li><code>POST /games</code> - Add a game to a user's collection.</li>
+        <li><code>DELETE /games/:gameId</code> - Delete a game and its related data.</li>
+        <li><code>PUT /games/status/:gameId</code> - Update a game's status.</li>
+        <li><code>PUT /games/hours/:gameId</code> - Update a game's playtime in hours.</li>
     </ul>
 
     <h3>Characters</h3>
     <ul>
-        <li>GET /characters/:id - get all characters by game id</li>
-        <li>GET /characters/single/:id - get one character by character id</li>
-        <li>POST /characters/:id - add new character by game id</li>
-        <li>PUT /characters/:id - update character by character id</li>
-        <li>DELETE /characters/:id - delete character by character id</li>
+        <li><code>GET /characters/:gameId</code> - Retrieve all characters associated with a game.</li>
+        <li><code>GET /characters/single/:characterId</code> - Retrieve a single character.</li>
+        <li><code>POST /characters</code> - Add one or multiple characters to a game.</li>
+        <li><code>PUT /characters/status/:characterId</code> - Update a character's progress status.</li>
+        <li><code>PUT /characters/description/:characterId</code> - Update a character's ratings and description.</li>
+        <li><code>DELETE /characters/:characterId</code> - Delete a character and its related data.</li>
     </ul>
 
-    <h3>Game Ending Tracker: Chapters and Choices</h3>
+    <h3>Images</h3>
     <ul>
-        <li>POST /chapter/:id - add a new chapter by character id</li>
-        <li>POST /chapter/description/:id - add new description to chapter</li>
-        <li>PUT /chapter/description/:id - update description by character id</li>
-        <li>DELETE /chapter/:id/:chapter - delete specific chapter by character id</li>
-    </ul>
-
-    <h3>Game Ending Tracker: Routes</h3>
-    <ul>
-        <li>PUT /routes/:id/:endingId - update default route to a new ending</li>
-    </ul>
-
-    <h3>Game Ending Tracker: Endings</h3>
-    <ul>
-        <li>GET /endings/bestend/:id - get best ending by character id</li>
-        <li>GET /endings/badend/:id - get bad ending by character id</li>
-        <li>GET /endings/bffend/:id - get best friends by character id</li>
-        <li>GET /endings/normalend/:id - get normal ending by character id</li>
-        <li>GET /endings/gameoverend/:id - get game over ending by character id</li>
-        <li>GET /endings/unrequitedlove/:id - get unrequited love ending by character id</li>
-        <li>GET /endings/defaultend/:id - get default ending by character id</li>
+        <li><code>GET /cloudinary/:gameId/:characterId</code> - Retrieve images from a game's character folder.</li>
+        <li><code>POST /cloudinary/:gameId/:characterId</code> - Upload an image to a game's character folder. Send the image as multipart form data using the <code>file</code> field.</li>
+        <li><code>DELETE /cloudinary/:publicId</code> - Delete an uploaded image by its public ID.</li>
     </ul>
 </body>
 
