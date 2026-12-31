@@ -4,10 +4,10 @@ const multer = require("multer");
 const { randomUUID } = require("crypto");
 const upload = multer();
 
-const cloudinaryAPIKey = process.env.VITE_CLOUDINARY_API_KEY;
-const cloudinaryAPISecret = process.env.VITE_CLOUDINARY_API_SECRET;
-const cloudinaryCloudName = process.env.VITE_CLOUDINARY_CLOUD_NAME;
-const cloudinaryPreset = process.env.VITE_CLOUDINARY_PRESET;
+const cloudinaryAPIKey = process.env.CLOUDINARY_API_KEY;
+const cloudinaryAPISecret = process.env.CLOUDINARY_API_SECRET;
+const cloudinaryCloudName = process.env.CLOUDINARY_CLOUD_NAME;
+const cloudinaryPreset = process.env.CLOUDINARY_PRESET;
 const cloudinaryUrl = `https://${cloudinaryAPIKey}:${cloudinaryAPISecret}@api.cloudinary.com/v1_1/${cloudinaryCloudName}`;
 
 module.exports = () => {
